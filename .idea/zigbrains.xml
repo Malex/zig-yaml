@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="BuildScanner">
+    <option name="projects">
+      <list><![CDATA[{
+  "name": null,
+  "version": null,
+  "path": "C:\\Users\\A86T\\git\\zig-yaml",
+  "steps": [
+    {
+      "name": "install",
+      "description": "Copy build artifacts to prefix path",
+      "kind": "install_artifact"
+    },
+    {
+      "name": "uninstall",
+      "description": "Remove build artifacts from prefix path",
+      "kind": "uninstall"
+    },
+    {
+      "name": "run",
+      "description": "Run example program parser",
+      "kind": "run"
+    },
+    {
+      "name": "test",
+      "description": "Run library tests",
+      "kind": "run"
+    }
+  ],
+  "modules": [
+    {
+      "root": "src\\lib.zig",
+      "public": true,
+      "imports": []
+    },
+    {
+      "root": "examples\\yaml.zig",
+      "public": true,
+      "imports": [
+        {
+          "name": "yaml",
+          "owner": 0,
+          "module": 0
+        }
+      ]
+    },
+    {
+      "root": "test\\test.zig",
+      "public": true,
+      "imports": [
+        {
+          "name": "yaml",
+          "owner": 0,
+          "module": 0
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}]]></list>
+    </option>
+  </component>
+  <component name="ZigToolchain" toolchain="34331474-c44e-4768-b10a-81fe9886d4ba" />
+</project>
