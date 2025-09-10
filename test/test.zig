@@ -12,10 +12,13 @@ fn loadFromFile(file_path: []const u8) !Yaml {
     const file = try std.fs.cwd().openFile(file_path, .{});
     defer file.close();
 
-    const source = try file.readToEndAlloc(gpa, std.math.maxInt(u32));
+    var _read_buffer: [4096]u8 = undefined;
+    var reader = file.reader(&_read_buffer);
+    const source = try gpa.alloc(u8, std.math.maxInt(u32));
     defer gpa.free(source);
+    const read_size = try reader.read(source);
 
-    var yaml: Yaml = .{ .source = source };
+    var yaml: Yaml = .{ .source = source[0 .. read_size] };
     errdefer yaml.deinit(gpa);
     try yaml.load(gpa);
     return yaml;

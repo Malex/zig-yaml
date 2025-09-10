@@ -92,15 +92,21 @@ pub fn main() !void {
     const file = try std.fs.cwd().openFile(file_path.?, .{});
     defer file.close();
 
-    const source = try file.readToEndAlloc(allocator, std.math.maxInt(u32));
+    var _read_buffer: [4096]u8 = undefined;
+    var reader = file.reader(&_read_buffer);
+    const source = try allocator.alloc(u8, std.math.maxInt(usize));
+    defer allocator.free(source);
+    const out = try reader.read(source);
 
-    var yaml: Yaml = .{ .source = source };
+
+
+    var yaml: Yaml = .{ .source = source[0 .. out] };
     defer yaml.deinit(allocator);
 
     yaml.load(allocator) catch |err| switch (err) {
         error.ParseFailure => {
             assert(yaml.parse_errors.errorMessageCount() > 0);
-            yaml.parse_errors.renderToStdErr(.{ .ttyconf = std.io.tty.detectConfig(stderr) });
+            yaml.parse_errors.renderToStdErr(.{ .ttyconf = std.Io.tty.detectConfig(stderr) });
             return error.ParseFailure;
         },
         else => return err,
